@@ -1,5 +1,5 @@
 <script setup>
-import { reactive, ref, onMounted } from 'vue'
+import { reactive, ref, watch, onMounted } from 'vue'
 import { useAuthStore } from '@/stores/auth'
 import { useAvisosStore } from '@/stores/avisos'
 import ImagenInput from '@/components/ImagenInput.vue'
@@ -12,6 +12,10 @@ const avisos = useAvisosStore()
 const perfil = ref(null)
 const form = reactive({ nombre_de_usuario: '', password_actual: '', password: '', foto: null })
 const errores = reactive({ nombre_de_usuario: '', password_actual: '', password: '', foto: '' })
+const intentado = ref(false)
+
+// Después del primer intento de envío, los errores se actualizan mientras se escribe.
+watch(form, () => { if (intentado.value) validar() }, { deep: true })
 const enviando = ref(false)
 const claveImagen = ref(0) // reinicia el selector de imagen después de guardar
 
@@ -33,6 +37,7 @@ function validar() {
 }
 
 async function guardar() {
+  intentado.value = true
   if (!validar()) return
   const datos = new FormData()
   if (form.nombre_de_usuario.trim() !== decodificar(perfil.value.nombre_de_usuario)) {
