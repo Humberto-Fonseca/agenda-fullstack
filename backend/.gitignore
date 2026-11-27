@@ -1,0 +1,6 @@
+api/config/credenciales.php
+api/uploads/usuarios/*
+api/uploads/contactos/*
+!api/uploads/usuarios/.gitkeep
+!api/uploads/contactos/.gitkeep
+.DS_Store
