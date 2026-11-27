@@ -16,6 +16,10 @@ const CAMPOS = ['nombre', 'apellido', 'telefono', 'email', 'direccion', 'notas']
 const form = reactive({ nombre: '', apellido: '', telefono: '', email: '', direccion: '', notas: '' })
 const foto = ref(null)
 const errores = reactive({ nombre: '', telefono: '', email: '', direccion: '', notas: '', foto: '' })
+const intentado = ref(false)
+
+// Después del primer intento de envío, los errores se actualizan mientras se escribe.
+watch([form, foto], () => { if (intentado.value) validar() }, { deep: true })
 
 // Al editar se llenan los campos con el texto original (decodificado).
 watch(
@@ -37,6 +41,7 @@ function validar() {
 }
 
 function enviar() {
+  intentado.value = true
   if (!validar()) return
   const datos = new FormData()
   CAMPOS.forEach((k) => datos.append(k, form[k].trim()))
