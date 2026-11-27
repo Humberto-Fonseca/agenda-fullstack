@@ -1,5 +1,5 @@
 <script setup>
-import { reactive, ref } from 'vue'
+import { reactive, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { useAuthStore } from '@/stores/auth'
 import { useAvisosStore } from '@/stores/avisos'
@@ -12,6 +12,10 @@ const router = useRouter()
 
 const form = reactive({ nombre_de_usuario: '', password: '', confirmar: '', foto: null })
 const errores = reactive({ nombre_de_usuario: '', password: '', confirmar: '', foto: '' })
+const intentado = ref(false)
+
+// Después del primer intento de envío, los errores se actualizan mientras se escribe.
+watch(form, () => { if (intentado.value) validar() }, { deep: true })
 const enviando = ref(false)
 const errorServidor = ref('')
 
@@ -25,6 +29,7 @@ function validar() {
 
 async function enviar() {
   errorServidor.value = ''
+  intentado.value = true
   if (!validar()) return
   enviando.value = true
   try {
