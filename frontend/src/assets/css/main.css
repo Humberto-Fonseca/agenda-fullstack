@@ -1,0 +1,83 @@
+/* Estilos propios que complementan a Bootstrap 5 */
+:root {
+  --agenda-fondo: #f4f6fb;
+  --agenda-borde: #dee2e6;
+}
+
+html, body { height: 100%; }
+
+body {
+  background: var(--agenda-fondo);
+}
+
+#app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.navbar .router-link-exact-active.nav-link { font-weight: 600; }
+
+.hero {
+  background: linear-gradient(135deg, #e7f0ff 0%, #ffffff 100%);
+}
+
+/* Fotos redondas de usuarios y contactos */
+.avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 1px var(--agenda-borde);
+}
+.avatar-sm { width: 30px; height: 30px; }
+.avatar-lg { width: 140px; height: 140px; }
+.avatar-vacio {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #e9ecef;
+  color: #6c757d;
+  font-size: 1.8rem;
+}
+.avatar-lg.avatar-vacio { font-size: 4rem; }
+
+.contacto { transition: transform 0.15s ease, box-shadow 0.15s ease; }
+.contacto:hover { transform: translateY(-2px); box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.08) !important; }
+
+.min-w-0 { min-width: 0; }
+
+/* Vista previa del selector de imagen */
+.preview {
+  width: 88px;
+  height: 88px;
+  border-radius: 0.75rem;
+  border: 1px dashed var(--agenda-borde);
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.preview img { width: 100%; height: 100%; object-fit: cover; }
+
+/* Avisos flotantes */
+.avisos {
+  position: fixed;
+  top: 4.5rem;
+  right: 1rem;
+  z-index: 1080;
+  width: min(380px, calc(100% - 2rem));
+}
+.aviso-enter-active, .aviso-leave-active { transition: all 0.25s ease; }
+.aviso-enter-from, .aviso-leave-to { opacity: 0; transform: translateX(30px); }
+
+.pie {
+  color: #6c757d;
+  font-size: 0.875rem;
+  border-top: 1px solid var(--agenda-borde);
+  background: #fff;
+}
