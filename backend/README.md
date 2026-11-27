@@ -4,6 +4,8 @@ API HTTP en PHP que responde en JSON. Implementa autenticación con **token prop
 
 Front-End: [agenda-frontend](https://github.com/Humberto-Fonseca/agenda-frontend)
 
+API publicada: **https://fonsequiniaxd.alwaysdata.net/api** (hosting gratuito AlwaysData).
+
 ## Estructura
 
 ```
@@ -20,8 +22,10 @@ database.sql     tablas usuarios y contactos + usuario demo (admin / 123456)
 
 1. Crear la base de datos e importar `database.sql` (phpMyAdmin → Importar).
 2. Copiar `api/config/credenciales.example.php` como `api/config/credenciales.php` y llenar host, base, usuario y contraseña.
-3. Subir la carpeta `api/` al servidor (en InfinityFree, dentro de `htdocs/`).
+3. Subir la carpeta `api/` al servidor (en AlwaysData, dentro de `www/`).
 4. Probar: `https://SU-DOMINIO/api/ping.php` debe responder `{"success":true,...}`.
+
+> **Nota:** InfinityFree no sirve como Back-End para un Front-End en otro dominio: antes de ejecutar PHP responde con un reto JavaScript anti-bots (`aes.js`, cookie `__test`) que bloquea las peticiones `fetch` y el preflight CORS. Por eso se usa AlwaysData, que no tiene ese filtro.
 
 Local: `php -S localhost:8000` dentro de la raíz del repo → `http://localhost:8000/api`.
 
