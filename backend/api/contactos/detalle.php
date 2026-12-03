@@ -12,4 +12,4 @@ $id = validarId($_GET['id'] ?? null);
 // buscarContacto filtra por usuario_id: no se puede ver el contacto de otro usuario.
 $contacto = buscarContacto($pdo, $id, (int) $usuario['id']);
 
-responder(true, 'Contacto obtenido correctamente', ['contacto' => formatoContacto($contacto)]);
+responder(true, 'Contacto obtenido correctamente', ['data' => formatoContacto($contacto)]);

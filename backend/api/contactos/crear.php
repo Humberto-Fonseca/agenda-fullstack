@@ -23,4 +23,4 @@ $stmt->execute([
 
 $contacto = buscarContacto($pdo, (int) $pdo->lastInsertId(), (int) $usuario['id']);
 
-responder(true, 'Contacto creado correctamente', ['contacto' => formatoContacto($contacto)], 201);
+responder(true, 'Contacto creado correctamente', ['data' => formatoContacto($contacto)], 201);

@@ -36,4 +36,4 @@ if ($fotoNueva) {
 
 $contacto = buscarContacto($pdo, $id, (int) $usuario['id']);
 
-responder(true, 'Contacto actualizado correctamente', ['contacto' => formatoContacto($contacto)]);
+responder(true, 'Contacto actualizado correctamente', ['data' => formatoContacto($contacto)]);
