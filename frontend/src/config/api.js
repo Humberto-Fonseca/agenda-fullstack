@@ -5,9 +5,9 @@ let apiUrl = null
 export async function getApiUrl() {
   if (apiUrl) return apiUrl
 
-  // BASE_URL permite que funcione dentro del subdirectorio de GitHub Pages.
-  // no-store: siempre se lee la versión actual del archivo.
-  const response = await fetch(`${import.meta.env.BASE_URL}config.json`, { cache: 'no-store' })
+  // Ruta relativa: funciona dentro del subdirectorio de GitHub Pages (/agenda-fullstack/).
+  // no-store: siempre se lee la versión actual del archivo, sin recompilar.
+  const response = await fetch('./config.json', { cache: 'no-store' })
   if (!response.ok) throw new Error('No se pudo leer config.json')
 
   const config = await response.json()
