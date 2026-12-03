@@ -45,7 +45,10 @@ export async function request(ruta, { method = 'GET', body = null, params = null
   }
 
   // Token inválido o expirado: se cierra la sesión local y se manda al login.
-  if (response.status === 401 && auth.token) {
+  // Se reconoce por el código 401 o por success:false con un mensaje sobre el token,
+  // porque otros Back-End pueden responder con código 200.
+  const tokenRechazado = response.status === 401 || (!data.success && /token/i.test(data.message || ''))
+  if (tokenRechazado && auth.token) {
     auth.limpiarSesion()
     router.push({ name: 'login', query: { redirect: router.currentRoute.value.fullPath } })
   }
