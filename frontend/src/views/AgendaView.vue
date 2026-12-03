@@ -1,5 +1,5 @@
 <script setup>
-import { ref, onMounted } from 'vue'
+import { ref, computed, onMounted } from 'vue'
 import { useContactosStore } from '@/stores/contactos'
 import { useAvisosStore } from '@/stores/avisos'
 import ConfirmarModal from '@/components/ConfirmarModal.vue'
@@ -11,21 +11,24 @@ const avisos = useAvisosStore()
 const buscar = ref('')
 const aEliminar = ref(null)
 const eliminando = ref(false)
-let espera = null
-
 async function cargar() {
   try {
-    await store.listar(buscar.value.trim())
+    await store.listar()
   } catch (e) {
     avisos.error(e.message)
   }
 }
 
-// Búsqueda en el servidor, esperando a que el usuario deje de escribir.
-function alBuscar() {
-  clearTimeout(espera)
-  espera = setTimeout(cargar, 350)
-}
+// Búsqueda en el navegador sobre los contactos que devolvió listar.php:
+// funciona igual con el Back-End de cualquier equipo.
+const normalizar = (t) => decodificar(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+const visibles = computed(() => {
+  const q = normalizar(buscar.value.trim())
+  if (!q) return store.lista
+  return store.lista.filter((c) =>
+    [c.nombre, c.apellido, c.telefono, c.email].some((campo) => normalizar(campo).includes(q)),
+  )
+})
 
 async function confirmarEliminar() {
   eliminando.value = true
@@ -57,21 +60,20 @@ onMounted(cargar)
 
   <div class="input-group mb-4">
     <span class="input-group-text"><i class="bi bi-search"></i></span>
-    <input v-model="buscar" class="form-control" placeholder="Buscar por nombre, apellido, teléfono o correo"
-      @input="alBuscar" />
+    <input v-model="buscar" class="form-control" placeholder="Buscar por nombre, apellido, teléfono o correo" />
   </div>
 
   <div v-if="store.cargando && !store.lista.length" class="text-center py-5">
     <div class="spinner-border text-primary"></div>
   </div>
 
-  <div v-else-if="!store.lista.length" class="text-center text-secondary py-5">
+  <div v-else-if="!visibles.length" class="text-center text-secondary py-5">
     <i class="bi bi-person-x display-5"></i>
     <p class="mt-2">{{ buscar ? 'No hay contactos que coincidan.' : 'Aún no tienes contactos.' }}</p>
   </div>
 
   <div v-else class="row g-3">
-    <div v-for="c in store.lista" :key="c.id" class="col-sm-6 col-lg-4">
+    <div v-for="c in visibles" :key="c.id" class="col-sm-6 col-lg-4">
       <div class="card contacto h-100 border-0 shadow-sm">
         <div class="card-body d-flex gap-3">
           <img v-if="c.foto" :src="c.foto" class="avatar" :alt="nombreCompleto(c)" />

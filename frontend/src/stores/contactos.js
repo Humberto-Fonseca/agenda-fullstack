@@ -7,20 +7,22 @@ export const useContactosStore = defineStore('contactos', () => {
   const lista = ref([])
   const cargando = ref(false)
 
-  async function listar(buscar = '') {
+  // GET contactos/listar.php → { success, data: [ ...contactos ] }
+  async function listar() {
     cargando.value = true
     try {
-      const data = await request('contactos/index.php', { params: { buscar } })
-      lista.value = data.contactos
-      return data.contactos
+      const data = await request('contactos/listar.php')
+      lista.value = Array.isArray(data.data) ? data.data : []
+      return lista.value
     } finally {
       cargando.value = false
     }
   }
 
   async function obtener(id) {
+    // GET contactos/detalle.php?id= → { success, data: { ...contacto } }
     const data = await request('contactos/detalle.php', { params: { id } })
-    return data.contacto
+    return data.data
   }
 
   async function crear(formData) {
