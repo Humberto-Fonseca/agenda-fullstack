@@ -6,6 +6,7 @@ import LoginView from '@/views/LoginView.vue'
 import RegistroView from '@/views/RegistroView.vue'
 import AgendaView from '@/views/AgendaView.vue'
 import CrearContactoView from '@/views/CrearContactoView.vue'
+import DetalleContactoView from '@/views/DetalleContactoView.vue'
 import EditarContactoView from '@/views/EditarContactoView.vue'
 import PerfilView from '@/views/PerfilView.vue'
 
@@ -19,7 +20,8 @@ const router = createRouter({
     { path: '/registro', name: 'registro', component: RegistroView, meta: { invitado: true } },
     { path: '/agenda', name: 'agenda', component: AgendaView, meta: { requiereAuth: true } },
     { path: '/agenda/crear', name: 'crear', component: CrearContactoView, meta: { requiereAuth: true } },
-    { path: '/agenda/:id(\\d+)', name: 'editar', component: EditarContactoView, meta: { requiereAuth: true } },
+    { path: '/agenda/:id(\\d+)', name: 'detalle', component: DetalleContactoView, meta: { requiereAuth: true } },
+    { path: '/agenda/:id(\\d+)/editar', name: 'editar', component: EditarContactoView, meta: { requiereAuth: true } },
     { path: '/perfil', name: 'perfil', component: PerfilView, meta: { requiereAuth: true } },
     { path: '/:pathMatch(.*)*', redirect: '/' },
   ],

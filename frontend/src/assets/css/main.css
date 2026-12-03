@@ -81,3 +81,8 @@ body {
   border-top: 1px solid var(--agenda-borde);
   background: #fff;
 }
+
+/* Detalle de contacto */
+.detalle dt { font-weight: 600; color: #495057; }
+.detalle dd { margin-bottom: .9rem; }
+.notas { white-space: pre-line; }

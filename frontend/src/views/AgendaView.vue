@@ -90,7 +90,10 @@ onMounted(cargar)
           </div>
         </div>
         <div class="card-footer bg-transparent border-0 d-flex justify-content-end gap-2 pt-0">
-          <RouterLink :to="`/agenda/${c.id}`" class="btn btn-sm btn-outline-primary">
+          <RouterLink :to="`/agenda/${c.id}`" class="btn btn-sm btn-outline-secondary">
+            <i class="bi bi-eye"></i> Ver
+          </RouterLink>
+          <RouterLink :to="`/agenda/${c.id}/editar`" class="btn btn-sm btn-outline-primary">
             <i class="bi bi-pencil"></i> Editar
           </RouterLink>
           <button class="btn btn-sm btn-outline-danger" @click="aEliminar = c">
