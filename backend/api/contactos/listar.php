@@ -1,5 +1,5 @@
 <?php
-// GET /api/contactos/index.php[?buscar=texto]  (requiere token)
+// GET /api/contactos/listar.php[?buscar=texto]  (requiere token)
 // Lista solo los contactos del usuario autenticado.
 require_once __DIR__ . '/../config/cors.php';
 require_once __DIR__ . '/../config/database.php';
@@ -26,4 +26,4 @@ if ($buscar !== '') {
 
 $contactos = array_map('formatoContacto', $stmt->fetchAll());
 
-responder(true, 'Contactos obtenidos correctamente', ['contactos' => $contactos]);
+responder(true, 'Contactos obtenidos correctamente', ['data' => $contactos]);
