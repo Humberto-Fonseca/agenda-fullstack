@@ -82,10 +82,10 @@ onMounted(cargar)
           <img v-if="perfil.foto" :src="perfil.foto" class="avatar avatar-lg mb-3" alt="Foto de perfil" />
           <div v-else class="avatar avatar-lg avatar-vacio mx-auto mb-3"><i class="bi bi-person"></i></div>
           <h1 class="h5 mb-1">{{ decodificar(perfil.nombre_de_usuario) }}</h1>
-          <p class="text-secondary small mb-3">
-            Miembro desde {{ new Date(perfil.fecha_registro.replace(' ', 'T')).toLocaleDateString('es-MX') }}
+          <p v-if="perfil.fecha_registro" class="text-secondary small mb-3">
+            Miembro desde {{ new Date(String(perfil.fecha_registro).replace(' ', 'T')).toLocaleDateString('es-MX') }}
           </p>
-          <span class="badge text-bg-primary fs-6">
+          <span v-if="perfil.total_contactos != null" class="badge text-bg-primary fs-6">
             <i class="bi bi-people"></i> {{ perfil.total_contactos }} contactos
           </span>
         </div>

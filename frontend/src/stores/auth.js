@@ -34,7 +34,7 @@ export const useAuthStore = defineStore('auth', () => {
       body: { nombre_de_usuario, password },
     })
     token.value = data.token
-    usuario.value = data.usuario
+    usuario.value = data.usuario ?? data.data ?? null
     guardarSesion()
     return data
   }
@@ -45,23 +45,30 @@ export const useAuthStore = defineStore('auth', () => {
 
   async function logout() {
     try {
-      await request('auth/logout.php', { method: 'POST' })
+      // POST application/json con el token en el header Authorization
+      await request('auth/logout.php', { method: 'POST', body: {} })
     } finally {
       limpiarSesion()
     }
   }
 
   async function cargarPerfil() {
+    // GET auth/perfil.php → { success, data: { id, nombre_de_usuario, foto, ... } }
     const data = await request('auth/perfil.php')
-    usuario.value = data.usuario
+    usuario.value = { ...usuario.value, ...(data.data ?? data.usuario) }
     guardarSesion()
-    return data.usuario
+    return usuario.value
   }
 
   async function editarPerfil(formData) {
     const data = await request('auth/editar.php', { method: 'POST', body: formData })
-    usuario.value = { ...usuario.value, ...data.usuario }
-    guardarSesion()
+    // Se vuelve a pedir el perfil: así no depende de lo que devuelva editar.php.
+    try {
+      await cargarPerfil()
+    } catch {
+      usuario.value = { ...usuario.value, ...(data.data ?? data.usuario ?? {}) }
+      guardarSesion()
+    }
     return data
   }
 
