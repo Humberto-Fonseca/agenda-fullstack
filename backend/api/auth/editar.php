@@ -1,6 +1,7 @@
 <?php
 // POST /api/auth/editar.php  (requiere token, multipart/form-data o JSON)
-// Campos opcionales: nombre_de_usuario, password_actual + password, foto (archivo)
+// Campos opcionales: nombre_de_usuario, password, foto (archivo).
+// password_actual es opcional: si se envía, se verifica antes de cambiar la contraseña.
 require_once __DIR__ . '/../config/cors.php';
 require_once __DIR__ . '/../config/database.php';
 require_once __DIR__ . '/../config/auth.php';
@@ -31,7 +32,7 @@ if ($nombre !== '' && $nombre !== $usuario['nombre_de_usuario']) {
 }
 
 if ($passwordNueva !== '') {
-    if (!password_verify($passwordActual, $usuario['password'])) {
+    if ($passwordActual !== '' && !password_verify($passwordActual, $usuario['password'])) {
         responder(false, 'La contraseña actual es incorrecta', [], 400);
     }
     if (strlen($passwordNueva) < 6) {
@@ -60,7 +61,7 @@ if ($fotoNueva) {
 }
 
 responder(true, 'Perfil actualizado correctamente', [
-    'usuario' => datosUsuario([
+    'data' => datosUsuario([
         'id' => $usuario['id'],
         'nombre_de_usuario' => $nombre !== '' ? $nombre : $usuario['nombre_de_usuario'],
         'foto' => $fotoNueva ?: $usuario['foto'],

@@ -29,7 +29,7 @@ $stmt = $pdo->prepare('INSERT INTO usuarios (nombre_de_usuario, password, foto) 
 $stmt->execute([$nombre, password_hash($password, PASSWORD_DEFAULT), $foto]);
 
 responder(true, 'Usuario registrado correctamente', [
-    'usuario' => datosUsuario([
+    'data' => datosUsuario([
         'id' => $pdo->lastInsertId(),
         'nombre_de_usuario' => $nombre,
         'foto' => $foto,

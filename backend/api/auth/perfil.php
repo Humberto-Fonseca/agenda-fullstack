@@ -11,7 +11,7 @@ $stmt = $pdo->prepare('SELECT COUNT(*) FROM contactos WHERE usuario_id = ?');
 $stmt->execute([$usuario['id']]);
 
 responder(true, 'Perfil obtenido correctamente', [
-    'usuario' => datosUsuario($usuario) + [
+    'data' => datosUsuario($usuario) + [
         'fecha_registro' => $usuario['fecha_registro'],
         'total_contactos' => (int) $stmt->fetchColumn(),
     ],
