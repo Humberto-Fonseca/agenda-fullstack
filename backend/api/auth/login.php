@@ -18,7 +18,7 @@ $usuario = $stmt->fetch();
 
 // Mismo mensaje si no existe el usuario o si la contraseña es incorrecta.
 if (!$usuario || !password_verify($password, $usuario['password'])) {
-    responder(false, 'Usuario o contraseña incorrectos', [], 401);
+    responder(false, 'Usuario o clave incorrectos.', [], 401);
 }
 
 // Token propietario aleatorio con expiración de 24 horas.
@@ -26,7 +26,7 @@ $token = bin2hex(random_bytes(32));
 $stmt = $pdo->prepare('UPDATE usuarios SET token = ?, token_expiracion = DATE_ADD(NOW(), INTERVAL 24 HOUR) WHERE id = ?');
 $stmt->execute([$token, $usuario['id']]);
 
-responder(true, 'Inicio de sesión correcto', [
+responder(true, 'Inicio de sesión exitoso', [
     'token' => $token,
     'usuario' => datosUsuario($usuario),
 ]);

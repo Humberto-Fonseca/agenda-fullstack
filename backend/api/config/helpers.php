@@ -5,6 +5,17 @@
 ini_set('display_errors', '0');
 error_reporting(E_ALL);
 
+// Cualquier excepción no controlada (por ejemplo un error de SQL de PDO) se registra
+// en el log del servidor y el cliente solo recibe un mensaje genérico en JSON:
+// nunca se muestran consultas, tablas ni rutas internas.
+set_exception_handler(function (Throwable $e) {
+    error_log('[API] ' . get_class($e) . ': ' . $e->getMessage() . ' en ' . $e->getFile() . ':' . $e->getLine());
+    if (!headers_sent()) {
+        header('Content-Type: application/json; charset=utf-8');
+    }
+    responder(false, 'Error interno del servidor. Intente más tarde.', [], 500);
+});
+
 /**
  * Envía la respuesta JSON con el formato del contrato y termina la ejecución.
  */
