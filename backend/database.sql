@@ -26,7 +26,7 @@ CREATE TABLE contactos (
     email VARCHAR(120) NULL,
     direccion VARCHAR(255) NULL,
     notas TEXT NULL,
-    foto VARCHAR(255) NULL,
+    foto VARCHAR(255) NOT NULL,
     fecha_creacion TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     CONSTRAINT fk_contactos_usuario FOREIGN KEY (usuario_id)
         REFERENCES usuarios(id) ON DELETE CASCADE ON UPDATE CASCADE
