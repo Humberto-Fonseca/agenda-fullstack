@@ -2,7 +2,7 @@
 
 API HTTP en PHP que responde en JSON. Implementa autenticación con **token propietario** (sin JWT ni sesiones PHP), CRUD de contactos por usuario y subida de imágenes.
 
-Front-End: [agenda-frontend](https://github.com/Humberto-Fonseca/agenda-frontend)
+Front-End: carpeta [`/frontend`](../frontend) · publicado en https://humberto-fonseca.github.io/agenda-fullstack/
 
 API publicada: **https://fonsequiniaxd.alwaysdata.net/api** (hosting gratuito AlwaysData).
 
@@ -11,10 +11,10 @@ API publicada: **https://fonsequiniaxd.alwaysdata.net/api** (hosting gratuito Al
 ```
 api/
 ├── auth/        login.php · registrar.php · perfil.php · editar.php · logout.php
-├── contactos/   index.php · detalle.php · crear.php · actualizar.php · eliminar.php · validacion.php
+├── contactos/   listar.php · detalle.php · crear.php · actualizar.php · eliminar.php · validacion.php
 ├── config/      database.php · cors.php · auth.php · helpers.php · upload.php · credenciales.example.php
 ├── uploads/     usuarios/ · contactos/
-└── ping.php     prueba rápida del API
+└── ping.php     prueba rápida del API y de la conexión a la base de datos
 database.sql     tablas usuarios y contactos + usuario demo (admin / 123456)
 ```
 
@@ -41,16 +41,16 @@ Local: `php -S localhost:8000` dentro de la raíz del repo → `http://localhost
 |---|---|---|---|
 | POST | `/api/auth/login.php` | – | JSON `nombre_de_usuario`, `password` |
 | POST | `/api/auth/registrar.php` | – | multipart `nombre_de_usuario`, `password`, `foto` (opcional) |
-| GET | `/api/auth/perfil.php` | ✔ | – |
-| POST | `/api/auth/editar.php` | ✔ | multipart `nombre_de_usuario`, `password_actual` + `password`, `foto` (todos opcionales) |
+| GET | `/api/auth/perfil.php` | ✔ | – (responde en `data`) |
+| POST | `/api/auth/editar.php` | ✔ | multipart `nombre_de_usuario`, `password`, `foto` (todos opcionales; `password_actual` opcional, se verifica si se envía) |
 | POST | `/api/auth/logout.php` | ✔ | – |
-| GET | `/api/contactos/index.php` | ✔ | `?buscar=` opcional |
-| GET | `/api/contactos/detalle.php?id=` | ✔ | – |
+| GET | `/api/contactos/listar.php` | ✔ | `?buscar=` opcional (responde en `data`) |
+| GET | `/api/contactos/detalle.php?id=` | ✔ | – (responde en `data`) |
 | POST | `/api/contactos/crear.php` | ✔ | multipart `nombre`*, `apellido`, `telefono`*, `email`, `direccion`, `notas`, `foto`* |
 | POST | `/api/contactos/actualizar.php` | ✔ | multipart `id`* + campos de crear (`foto` opcional) |
 | POST | `/api/contactos/eliminar.php` | ✔ | JSON `id` |
 
-Todas las respuestas tienen la forma `{ "success": true|false, "message": "..." }`, más los datos (`token`, `usuario`, `contactos`, `contacto`). Las fotos se devuelven como URL completa.
+Todas las respuestas tienen la forma `{ "success": true|false, "message": "..." }`. El login agrega `token` y `usuario`; listado, detalle y perfil devuelven los datos en `data`. Las fotos se devuelven como URL completa.
 
 ## Seguridad
 
@@ -59,6 +59,7 @@ Todas las respuestas tienen la forma `{ "success": true|false, "message": "..." 
 - Salida sanitizada con `htmlspecialchars()`; entrada limpiada con `trim()` + `strip_tags()` y validada.
 - Imágenes: se valida el tipo real con `finfo` (JPG, PNG, WEBP) y un máximo de 2 MB; se guardan con nombre aleatorio. `uploads/.htaccess` impide ejecutar scripts.
 - `config/.htaccess` bloquea el acceso directo a la configuración; las credenciales no están en el repositorio.
+- Los errores internos (por ejemplo de SQL) se registran en el log del servidor y el cliente solo recibe `{"success": false, "message": "Error interno del servidor..."}`.
 
 ## Equipo
 

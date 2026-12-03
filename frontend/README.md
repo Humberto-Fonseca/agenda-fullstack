@@ -1,8 +1,8 @@
 # Agenda de contactos – Front-End (Vue 3)
 
-Front-End desacoplado en **Vue 3** (Composition API con `<script setup>`), **Vue Router**, **Pinia** y **Bootstrap 5**. Consume por HTTP el API PHP de [agenda-backend](https://github.com/Humberto-Fonseca/agenda-backend).
+Front-End desacoplado en **Vue 3** (Composition API con `<script setup>`), **Vue Router**, **Pinia** y **Bootstrap 5**. Consume por HTTP el API PHP de la carpeta [`/backend`](../backend).
 
-Publicado en GitHub Pages: https://humberto-fonseca.github.io/agenda-frontend/
+Publicado en GitHub Pages: https://humberto-fonseca.github.io/agenda-fullstack/
 
 ## Configuración del API
 
@@ -14,7 +14,7 @@ La URL del Back-End **no está en el código**: se lee de `public/config.json`.
 }
 ```
 
-`src/config/api.js` hace `fetch` de ese archivo (sin caché) la primera vez que se necesita y guarda el valor en memoria. Todas las peticiones pasan por `src/services/http.js`, que antepone esa URL.
+`src/config/api.js` hace `fetch('./config.json')` (sin caché) la primera vez que se necesita y guarda el valor en memoria. Todas las peticiones pasan por `src/services/http.js`, que antepone esa URL.
 
 ### Conectar con el Back-End de otro equipo (sin recompilar)
 
@@ -33,7 +33,8 @@ No se recompila ni se modifica ningún otro archivo.
 | `/registro` | Registro con foto | – |
 | `/agenda` | Lista y búsqueda de contactos | ✔ |
 | `/agenda/crear` | Crear contacto | ✔ |
-| `/agenda/:id` | Editar contacto | ✔ |
+| `/agenda/:id` | Detalle del contacto | ✔ |
+| `/agenda/:id/editar` | Editar contacto | ✔ |
 | `/perfil` | Perfil del usuario | ✔ |
 
 Se usa `createWebHashHistory` (las URLs llevan `#/`), así recargar cualquier ruta en GitHub Pages no da 404.
@@ -53,7 +54,7 @@ src/config/api.js          lectura de config.json
 src/services/http.js       fetch con token, JSON o multipart/form-data
 src/stores/                auth.js · contactos.js · avisos.js (Pinia)
 src/router/index.js        rutas y protección
-src/views/                 Home · Login · Registro · Agenda · CrearContacto · EditarContacto · Perfil
+src/views/                 Home · Login · Registro · Agenda · DetalleContacto · CrearContacto · EditarContacto · Perfil
 src/components/            NavBar · AlertaGlobal · ContactoForm · ImagenInput · ConfirmarModal
 src/utils/                 validaciones.js · texto.js
 src/assets/css/main.css    estilos propios
@@ -65,7 +66,7 @@ src/assets/css/main.css    estilos propios
 npm install
 npm run dev       # http://localhost:5173
 npm run build     # genera dist/
-npm run deploy    # build + publica dist/ en la rama gh-pages
+npm run deploy    # build + publica dist/ en la rama gh-pages del monorepo
 ```
 
 ## Equipo
