@@ -15,7 +15,8 @@ async function guardar(datos) {
   try {
     const data = await store.crear(datos)
     avisos.exito(data.message)
-    router.push('/agenda')
+    // Si el API devuelve el contacto creado se muestra su detalle; si no, la lista.
+    router.push(data.data?.id ? `/agenda/${data.data.id}` : '/agenda')
   } catch (e) {
     avisos.error(e.message)
   } finally {

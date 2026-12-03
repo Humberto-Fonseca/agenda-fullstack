@@ -27,7 +27,7 @@ async function guardar(datos) {
   try {
     const data = await store.actualizar(datos)
     avisos.exito(data.message)
-    router.push('/agenda')
+    router.push(`/agenda/${route.params.id}`)
   } catch (e) {
     avisos.error(e.message)
   } finally {

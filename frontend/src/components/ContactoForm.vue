@@ -94,7 +94,7 @@ function enviar() {
       :etiqueta="contacto ? 'Foto (déjala vacía para conservar la actual)' : 'Foto *'" />
 
     <div class="d-flex gap-2 justify-content-end">
-      <RouterLink to="/agenda" class="btn btn-outline-secondary">Cancelar</RouterLink>
+      <RouterLink :to="contacto ? `/agenda/${contacto.id}` : '/agenda'" class="btn btn-outline-secondary">Cancelar</RouterLink>
       <button class="btn btn-primary" :disabled="enviando">
         <span v-if="enviando" class="spinner-border spinner-border-sm me-1"></span>
         {{ textoBoton }}
